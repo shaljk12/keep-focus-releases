@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+}
+
+:root {
+  --background: #f2f5fa;
+  --foreground: #0b1220;
+  --muted: #e5ebf5;
+  --muted-foreground: #50607a;
+  --border: rgba(10, 22, 46, 0.1);
+  --ring: #2788f5;
+  interpolate-size: allow-keywords;
+}
+
+[data-theme='dark'] {
+  --background: #070b14;
+  --foreground: #f4f7fb;
+  --muted: #131b2b;
+  --muted-foreground: #9cb0cc;
+  --border: rgba(255, 255, 255, 0.14);
+  --ring: #38a5ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean, ultra-thin invisible-track scrollbars (never ugly Windows white bars!) */
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 0px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes kf-splash-bar {
+  0% {
+    transform: scaleX(0.06);
+  }
+  70% {
+    transform: scaleX(0.86);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes kf-splash-halo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+.kf-splash-bar {
+  transform-origin: left center;
+  animation: kf-splash-bar 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.kf-splash-halo {
+  animation: kf-splash-halo 1.4s ease-in-out infinite;
+}

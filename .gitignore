@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec.bak
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Local user data & runtime cache
+data/tasks.json
+data/settings.json
+data/routines.json
+data/custom_wallpaper_*
+data/webview_cache/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

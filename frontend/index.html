@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>保持专注</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Millisecond-0 top drag fallback before React mounts (main view only)
+      (function () {
+        var qs = new URLSearchParams(window.location.search);
+        var v = qs.get('view');
+        if (v && v !== 'main') return;
+        window.addEventListener(
+          'pointerdown',
+          function (e) {
+            if (window.__MAIN_MOUNTED__) return;
+            if (e.button !== 0 || e.clientY < 6 || e.clientY > 64) return;
+            fetch('/api/window/begin-move', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: '{}',
+              keepalive: true,
+            }).catch(function () {});
+          },
+          { capture: true },
+        );
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

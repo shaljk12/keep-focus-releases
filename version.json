@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "exe_url": "https://github.com/shaljk12/keep-focus-releases/releases/download/v2.0.0/KeepFocus-v2.0.0.exe",
+  "sha256": "805c4b2f86d8e15b2f9a1aa14d5298fb9fdf2edd22dacf830e2aa07d2c5eea6d",
+  "release_page": "https://github.com/shaljk12/keep-focus-releases/releases/tag/v2.0.0",
+  "notes": "v2.0.0 旗舰开源大版本：\n1. 全新 Python + Edge WebView2 + React + WebGL2 轻量架构，单文件体积减半至 23MB；\n2. 新增 5 档旗舰皮肤：经典默认、亮/深色真·苹果液态玻璃（支持自定义壁纸 + 实时模糊度滑条）、流体以太光波、反重力 3D 粒子环；\n3. 全屏沉浸无边框主窗，支持四边四角自由缩放、顶边拉顶自动上下吸附及贴边左右平移；\n4. 多任务专注支持分散独立浮窗 / 合并浮窗自由切换；\n5. 点击处微水波反馈、3 秒自动消失通知、1.4 秒质感开屏动画与持久化热缓存；\n6. 源码 100% MIT 开源，欢迎下载交给你的 AI 随意定制魔改！"
+}
